@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Paper Trail</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🔍</div>
+    <div class="logo-text">Digital <span>Paper</span> Trail</div>
+  </div>
+  <div class="phase-badge">PRIVACY AUDIT</div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero-eyebrow">// privacy audit system</p>
+    <h1>Your browsing history<br>tells <span class="accent2">everything</span> about<br><span class="accent">you.</span></h1>
+    <p>Upload your exported browser history and discover what data brokers already know. No data leaves your machine.</p>
+  </section>
+
+  <!-- Upload card -->
+  <div class="upload-card">
+    <div class="drop-zone" id="drop-zone">
+      <span class="drop-icon">📂</span>
+      <div class="drop-title">Drop your browser history file here</div>
+      <div class="drop-sub">Supports Chrome JSON export &amp; Firefox CSV export</div>
+      <input type="file" id="file-input" accept=".json,.csv"/>
+      <button class="btn-upload" onclick="document.getElementById('file-input').click()">Browse File</button>
+      <button class="btn-demo" onclick="loadDemo()">Try Demo Data</button>
+    </div>
+
+    <div class="format-guide">
+      <div class="format-card">
+        <div class="format-label">Chrome</div>
+        <div class="format-name">BrowserHistory.json</div>
+        <div class="format-desc">Google Takeout → Chrome → BrowserHistory.json</div>
+      </div>
+      <div class="format-card">
+        <div class="format-label">Firefox</div>
+        <div class="format-name">history.csv</div>
+        <div class="format-desc">Use a History Exporter add-on to export as CSV</div>
+      </div>
+      <div class="format-card">
+        <div class="format-label">Generic</div>
+        <div class="format-name">any .csv with url column</div>
+        <div class="format-desc">Any CSV with at least a "url" column is accepted</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div class="status-bar" id="status-bar">
+    <div class="spinner"></div>
+    <span class="status-text" id="status-text">Parsing browser history...</span>
+  </div>
+
+  <!-- Error -->
+  <div class="error-box" id="error-box"></div>
+
+  <!-- Results -->
+  <div id="results">
+
+    <div class="results-header">
+      <div>
+        <div class="results-title">Privacy Audit Results</div>
+        <div class="results-meta" id="results-meta"></div>
+      </div>
+    </div>
+
+    <!-- Privacy Score -->
+    <div class="score-card">
+      <div class="score-left">
+        <div class="score-label">PRIVACY RISK SCORE</div>
+        <div class="score-value" id="score-value">—</div>
+        <div class="score-out">out of 100</div>
+        <div class="score-risk" id="score-risk"></div>
+        <div class="score-summary" id="score-summary"></div>
+      </div>
+      <div class="score-right">
+        <canvas id="scoreChart" width="180" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- AI Profile -->
+    <div class="profile-box" id="profile-box" style="display:none">
+      <div class="profile-eyebrow">🕵️ What a Data Broker Thinks You Are</div>
+      <div class="profile-text" id="profile-text"></div>
+      <div class="profile-loading" id="profile-loading">
+        <div class="spinner"></div>
+        <span>Generating your data broker profile...</span>
+      </div>
+    </div>
+
+    <!-- Stat grid -->
+    <div class="stat-grid">
+      <div class="stat-card green">
+        <div class="stat-label">Total Visits</div>
+        <div class="stat-value" id="stat-visits">—</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">Unique Domains</div>
+        <div class="stat-value" id="stat-domains">—</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">Tracker Hits</div>
+        <div class="stat-value" id="stat-trackers">—</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="stat-label">Sensitive Visits</div>
+        <div class="stat-value" id="stat-sensitive">—</div>
+      </div>
+    </div>
+
+    <!-- Category breakdown -->
+    <p class="section-title">Category Breakdown</p>
+    <div class="two-col">
+      <div class="category-bars" id="category-bars"></div>
+      <div class="chart-box">
+        <canvas id="catChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Top domains -->
+    <p class="section-title">Top Domains</p>
+    <div class="domain-list" id="domain-list">
+      <div class="domain-row header">
+        <span>Domain</span><span>Category</span><span>Visits</span>
+      </div>
+    </div>
+
+    <!-- Raw records -->
+    <p class="section-title">Sample Records</p>
+    <div class="records-table" id="records-table">
+      <div class="records-row header">
+        <span>Title</span><span>URL</span><span>Category</span>
+      </div>
+    </div>
+
+  </div><!-- end results -->
+</main>
+
+<footer>
+  Digital Paper Trail &nbsp;·&nbsp; No data is stored or transmitted &nbsp;·&nbsp; CCS 3353
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
