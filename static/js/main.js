@@ -220,8 +220,10 @@ function showResults(data, filename) {
       </div>`;
   });
 
-  // Show AI profile box (will be populated in Phase 4)
-  document.getElementById('profile-box').style.display = 'block';
-  document.getElementById('profile-loading').style.display = 'none';
-  document.getElementById('profile-text').textContent = 'AI profile generation coming in Phase 4.';
+// Show AI profile
+  if (data.ai_profile) {
+    document.getElementById('profile-box').style.display = 'block';
+    document.getElementById('profile-loading').style.display = 'none';
+    document.getElementById('profile-text').textContent = data.ai_profile;
+  }
 }

@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 from parser import parse_history
 from scorer import calculate_score
+from profiler import generate_profile
 import traceback
 
 app = Flask(__name__)
@@ -24,7 +25,8 @@ def parse():
         if 'error' in parsed:
             return jsonify(parsed), 422
         score_data = calculate_score(parsed)
-        return jsonify({**parsed, 'scoring': score_data})
+        profile = generate_profile(parsed, score_data)
+        return jsonify({**parsed, 'scoring': score_data, 'ai_profile': profile})
     except Exception as e:
         traceback.print_exc()
         return jsonify({'error': str(e)}), 500
