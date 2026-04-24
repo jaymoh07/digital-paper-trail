@@ -68,6 +68,34 @@ python3 app.py
 
 ---
 
+---
+
+## 📱 Accessing on Your Phone
+
+You can open the app on your phone as long as your phone and computer are on the **same WiFi network**.
+
+### Step 1 — Find your computer's IP address
+Run this in your terminal:
+```bash
+ip addr show | grep "inet " | grep -v 127.0.0.1
+```
+Look for a number like `192.168.x.x` — that is your local IP address.
+
+### Step 2 — Allow Flask to accept connections from other devices
+When starting the app, run this instead of the usual command:
+```bash
+python3 app.py --host
+```
+Or edit `app.py` and change the last line to:
+```python
+app.run(debug=True, port=5000, host='0.0.0.0')
+```
+
+### Step 3 — Open on your phone
+On your phone's browser, go to:
+
+
+
 ## 🧪 Running Tests
 
 ```bash
