@@ -377,4 +377,17 @@ footer {
   header { padding: 1.25rem 1.5rem; }
   main { padding: 2rem 1rem; }
   .score-card { flex-direction: column; }
+  
+.btn-download {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
+.btn-download:hover { background: var(--accent); color: var(--bg); }}

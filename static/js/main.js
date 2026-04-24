@@ -227,3 +227,50 @@ function showResults(data, filename) {
     document.getElementById('profile-text').textContent = data.ai_profile;
   }
 }
+
+// ── Download Report ───────────────────────────────────────────────────────
+function downloadReport() {
+  const score = document.getElementById('score-value').textContent;
+  const risk = document.getElementById('score-risk').textContent;
+  const summary = document.getElementById('score-summary').textContent;
+  const profile = document.getElementById('profile-text').textContent;
+  const visits = document.getElementById('stat-visits').textContent;
+  const domains = document.getElementById('stat-domains').textContent;
+  const trackers = document.getElementById('stat-trackers').textContent;
+  const sensitive = document.getElementById('stat-sensitive').textContent;
+
+  const report = `
+DIGITAL PAPER TRAIL — PRIVACY AUDIT REPORT
+===========================================
+Generated: ${new Date().toLocaleString()}
+
+PRIVACY RISK SCORE: ${score}/100
+RISK LEVEL: ${risk}
+
+SUMMARY
+-------
+${summary}
+
+STATISTICS
+----------
+Total Visits:     ${visits}
+Unique Domains:   ${domains}
+Tracker Hits:     ${trackers}
+Sensitive Visits: ${sensitive}
+
+DATA BROKER PROFILE
+-------------------
+${profile}
+
+===========================================
+Digital Paper Trail | No data was stored or transmitted.
+  `.trim();
+
+  const blob = new Blob([report], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'privacy_audit_report.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
